@@ -1,0 +1,9 @@
+{% if is_mobile() %}MOBILE{% elif is_tablet() %}TABLET{% else %}DESKTOP{% endif %}
+type={{ device_type() }}
+name={{ browser().browserName }}
+platform={{ browser("platformName") }}
+snake={{ browser("is_chrome") }}
+bot={% if browser("isBot") %}yes{% else %}no{% endif %}
+ie9={% if is_ie_version(9) %}yes{% else %}no{% endif %}
+ielt={% if is_ie_version(10, operator="<") %}yes{% else %}no{% endif %}
+chrome={{ is_chrome() }} firefox={{ is_firefox() }} android={{ is_android() }} inapp={{ is_in_app() }}

@@ -1,0 +1,66 @@
+[package]
+name = "laravel-browser-detect"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.99"
+license = "MIT"
+authors = ["Özkan Özcan"]
+description = "OzSuite: Browser, platform, engine and device detection from the User-Agent for Laravel Rust, with MiniJinja view functions"
+repository = "https://github.com/ozkanozcan/laravel-browser-detect-rust"
+documentation = "https://docs.rs/laravel-browser-detect"
+readme = "README.md"
+keywords = ["laravel", "user-agent", "browser", "detect", "ozsuite"]
+categories = ["web-programming", "parser-implementations"]
+include = [
+    "src/**",
+    "examples/**",
+    "tests/**",
+    "data/**",
+    "Cargo.toml",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE",
+    "NOTICE",
+]
+
+[features]
+default = ["laravel", "minijinja"]
+# The Laravel Rust integration: config section, service provider, request extractor, `web` middleware and `browser-detect:parse`.
+laravel = ["dep:laravel-rust"]
+# Adds `browser()`, `is_mobile()`, `is_tablet()`, `is_desktop()` and friends to the framework's MiniJinja views (needs `laravel`).
+minijinja = ["laravel", "laravel-rust/minijinja"]
+
+[dependencies]
+laravel-rust = { version = "0.1", default-features = false, optional = true }
+isbot = "0.1"
+regex = "1"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+uaparser = "0.6"
+
+[dev-dependencies]
+tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
+
+[[example]]
+name = "detect"
+
+[[example]]
+name = "laravel"
+required-features = ["laravel", "minijinja"]
+
+# The regex databases compile slowly without optimization; this only affects builds of this crate itself (tests).
+[profile.dev.package.regex]
+opt-level = 3
+[profile.dev.package.regex-automata]
+opt-level = 3
+[profile.dev.package.regex-syntax]
+opt-level = 3
+[profile.dev.package.uaparser]
+opt-level = 3
+[profile.dev.package.serde_yaml]
+opt-level = 3
+[profile.dev.package.aho-corasick]
+opt-level = 3
+[profile.dev.package.isbot]
+opt-level = 3
