@@ -1,6 +1,6 @@
 [package]
 name = "laravel-browser-detect"
-version = "0.1.1"
+version = "0.1.2"
 edition = "2024"
 rust-version = "1.99"
 license = "MIT"
@@ -31,7 +31,7 @@ laravel = ["dep:laravel-rust"]
 minijinja = ["laravel", "laravel-rust/minijinja"]
 
 [dependencies]
-laravel-rust = { version = ">=0.1, <0.3", default-features = false, optional = true }
+laravel-rust = { version = ">=0.1, <0.4", default-features = false, optional = true }
 isbot = "0.1"
 regex = "1"
 serde = { version = "1", features = ["derive"] }
